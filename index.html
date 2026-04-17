@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="card">
+    <h1>🎮 Guess The Number</h1>
+    <p id="message">Enter a number (1–100)</p>
+
+    <input type="number" id="guess">
+    <button onclick="sendGuess()">Submit</button>
+
+    <p id="attempts">Attempts: 7</p>
+    <p id="score">Score: 100</p>
+</div>
+
+<script>
+function sendGuess() {
+    let guess = document.getElementById("guess").value;
+
+    fetch("/guess", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({guess: guess})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("message").innerText = data.message;
+
+        if (data.attempts)
+            document.getElementById("attempts").innerText = "Attempts: " + data.attempts;
+
+        if (data.score)
+            document.getElementById("score").innerText = "Score: " + data.score;
+    });
+}
+</script>
+
+</body>
+</html>
